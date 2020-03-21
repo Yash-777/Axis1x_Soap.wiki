@@ -126,4 +126,150 @@ Any Way we are not using this: just for info File: deploy.wsdd
 ```
 
 
+---
 
+RPC Encoded WSDL XML:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="urn:com.yash777.HelloWorld" xmlns:intf="urn:com.yash777.HelloWorld" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:com.yash777.HelloWorld">
+  <!--
+WSDL created by Apache Axis version: 1.4
+Built on Apr 22, 2006 (06:55:48 PDT)
+-->
+  <wsdl:message name="getHelloWorldAsStringResponse">
+    <wsdl:part name="getHelloWorldAsStringReturn" type="soapenc:string" />
+  </wsdl:message>
+  <wsdl:message name="getHelloWorldAsStringRequest">
+    <wsdl:part name="in0" type="soapenc:string" />
+  </wsdl:message>
+  <wsdl:message name="getSampleTextResponse">
+    <wsdl:part name="getSampleTextReturn" type="soapenc:string" />
+  </wsdl:message>
+  <wsdl:message name="getSampleTextRequest" />
+  <wsdl:portType name="HelloWorldSoapBindingImpl">
+    <wsdl:operation name="getSampleText">
+      <wsdl:input message="impl:getSampleTextRequest" name="getSampleTextRequest" />
+      <wsdl:output message="impl:getSampleTextResponse" name="getSampleTextResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getHelloWorldAsString" parameterOrder="in0">
+      <wsdl:input message="impl:getHelloWorldAsStringRequest" name="getHelloWorldAsStringRequest" />
+      <wsdl:output message="impl:getHelloWorldAsStringResponse" name="getHelloWorldAsStringResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HelloWorldSoapBinding" type="impl:HelloWorldSoapBindingImpl">
+    <wsdlsoap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getSampleText">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getSampleTextRequest">
+        <wsdlsoap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="urn:com.yash777.HelloWorld" use="encoded" />
+      </wsdl:input>
+      <wsdl:output name="getSampleTextResponse">
+        <wsdlsoap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="urn:com.yash777.HelloWorld" use="encoded" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getHelloWorldAsString">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getHelloWorldAsStringRequest">
+        <wsdlsoap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="urn:com.yash777.HelloWorld" use="encoded" />
+      </wsdl:input>
+      <wsdl:output name="getHelloWorldAsStringResponse">
+        <wsdlsoap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="urn:com.yash777.HelloWorld" use="encoded" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="HelloWorldService">
+    <wsdl:port binding="impl:HelloWorldSoapBinding" name="HelloWorld">
+      <wsdlsoap:address location="http://localhost:8080/AAA/services/HelloWorld" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
+```
+
+Document Wrapped WSDL XML:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="urn:com.yash777.HelloWorld" xmlns:intf="urn:com.yash777.HelloWorld" xmlns:tns1="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:com.yash777.HelloWorld">
+  <!--
+WSDL created by Apache Axis version: 1.4
+Built on Apr 22, 2006 (06:55:48 PDT)
+-->
+  <wsdl:types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:com.yash777.HelloWorld">
+      <element name="getSampleText">
+        <complexType />
+      </element>
+      <element name="getSampleTextResponse">
+        <complexType>
+          <sequence>
+            <element name="getSampleTextReturn" type="tns1:string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getHelloWorldAsString">
+        <complexType>
+          <sequence>
+            <element name="in0" type="tns1:string" />
+          </sequence>
+        </complexType>
+      </element>
+      <element name="getHelloWorldAsStringResponse">
+        <complexType>
+          <sequence>
+            <element name="getHelloWorldAsStringReturn" type="tns1:string" />
+          </sequence>
+        </complexType>
+      </element>
+    </schema>
+  </wsdl:types>
+  <wsdl:message name="getHelloWorldAsStringResponse">
+    <wsdl:part element="impl:getHelloWorldAsStringResponse" name="parameters" />
+  </wsdl:message>
+  <wsdl:message name="getHelloWorldAsStringRequest">
+    <wsdl:part element="impl:getHelloWorldAsString" name="parameters" />
+  </wsdl:message>
+  <wsdl:message name="getSampleTextResponse">
+    <wsdl:part element="impl:getSampleTextResponse" name="parameters" />
+  </wsdl:message>
+  <wsdl:message name="getSampleTextRequest">
+    <wsdl:part element="impl:getSampleText" name="parameters" />
+  </wsdl:message>
+  <wsdl:portType name="HelloWorld">
+    <wsdl:operation name="getSampleText">
+      <wsdl:input message="impl:getSampleTextRequest" name="getSampleTextRequest" />
+      <wsdl:output message="impl:getSampleTextResponse" name="getSampleTextResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getHelloWorldAsString">
+      <wsdl:input message="impl:getHelloWorldAsStringRequest" name="getHelloWorldAsStringRequest" />
+      <wsdl:output message="impl:getHelloWorldAsStringResponse" name="getHelloWorldAsStringResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HelloWorldSoapBinding" type="impl:HelloWorld">
+    <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getSampleText">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getSampleTextRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getSampleTextResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getHelloWorldAsString">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getHelloWorldAsStringRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getHelloWorldAsStringResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="HelloWorldService">
+    <wsdl:port binding="impl:HelloWorldSoapBinding" name="HelloWorld">
+      <wsdlsoap:address location="http://localhost:8080/SoapApp/services/HelloWorld" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
+```
