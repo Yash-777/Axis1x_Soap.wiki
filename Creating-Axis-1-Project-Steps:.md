@@ -26,19 +26,24 @@ public class HelloWorldImpl implements HelloWorld {
 }
 ```
 
+> http://localhost:8080/Axis1x_Soap/services/HelloWorld?wsdl
+
 Need to write post: https://stackoverflow.com/questions/33737782/axis-error-fault-failed-to-determine-deployed-service-names-nested-excepti
 
 ```
 -- Generates C:\Yash\Axis1x_Soap\HelloWorld.wsdl file
-C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*";"C:/Yash/Axis1x_Soap/build/classes/" org.apache.axis.wsdl.Java2WSDL -o HelloWorld.wsdl -n
- urn:com.yash777.HelloWorld -l http://localhost:8080/Axis1x_Soap/services/HelloWorld com.github.yash777.HelloWorld
+C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*";"C:/Yash/Axis1x_Soap/build/classes/" 
+   org.apache.axis.wsdl.Java2WSDL -o HelloWorld.wsdl -n urn:com.yash777.HelloWorld 
+   -l http://localhost:8080/Axis1x_Soap/services/HelloWorld com.github.yash777.HelloWorld
 
 -- Generates ServerClasses and deploy.wsdd,undeploy.wsdd
-C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*" org.apache.axis.wsdl.WSDL2Java -o src -p com.github.yash777 -s HelloWorld.wsdl
+C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*" org.apache.axis.wsdl.WSDL2Java -o src 
+   -p com.github.yash777 -s HelloWorld.wsdl
 
 -- Register web service with axis
 -- Generates C:\Yash\Axis1x_Soap\server-config.wsdd
-C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*" org.apache.axis.utils.Admin server src/com/github/yash777/deploy.wsdd
+C:\Yash\Axis1x_Soap>java -cp "C:/Yash/WebServices/axis-1_4/lib/*" org.apache.axis.utils.Admin 
+   server src/com/github/yash777/deploy.wsdd
 <?xml version="1.0" encoding="UTF-8"?>
 <Admin>Done processing</Admin>
 ```
@@ -52,6 +57,16 @@ server-config.wsdd - default generated with following elements
 <service name="HelloWorld" provider="java:RPC">
   <parameter name="className" value="com.github.yash777.HelloWorldSoapBindingImpl"/>
 ```
+
+```
+org.apache.axis.InternalException: org.apache.axis.ConfigurationException: org.xml.sax.SAXException: 
+Fatal Error: URI=null Line=42: The content of elements must consist of well-formed character data or markup.
+
+server-config.wsdd: Line=42
+<<parameter name="className" value="com.github.yash777.HelloWorldSoapBindingImpl"/>
+https://stackoverflow.com/a/59197738/5081877
+```
+
 Here we need to use generated server implementation classes, other wise we will the following error.
 
 ```
@@ -106,7 +121,7 @@ Any Way we are not using this: just for info File: deploy.wsdd
 <!-- Services from HelloWorldService WSDL service -->
 <!-- <service name="HelloWorld" provider="java:RPC" style="rpc" use="encoded"> -->
 <service name="HelloWorld" provider="java:RPC" style="wrapped" use="literal">
-  <parameter name="wsdlServicePort" value="HelloWorld"/>
+  <parameter name="className" value="com.github.yash777.HelloWorld"/>
   <!-- <parameter name="className" value="com.github.yash777.HelloWorldSoapBindingImpl"/> -->
 ```
 
