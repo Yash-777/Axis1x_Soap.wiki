@@ -3,7 +3,7 @@
  * [`Axis`1.x](http://axis.apache.org/axis/) [architecture](http://axis.apache.org/axis/java/architecture-guide.html), [`Class Strucutre`](http://axis.apache.org/axis/java/user-guide.html#Step_3:_Create_Bindings_using_WSDL2Java)
  * [Axis2 Standard Binary Distribution](https://axis.apache.org/axis2/java/core/download.cgi)
 
-Online WSDL:
+Online WSDL: `http://sofa.uqam.ca/soda/webservices.php`
  * [**`SOAP Interop Interface`**](http://www.soapclient.com/SoapTest.html)
  * [dneonline.com/calculator.asmx](http://www.dneonline.com/calculator.asmx)
  * [w3schools/tempconvert.asmx](https://www.w3schools.com/xml/tempconvert.asmx?wsdl)
