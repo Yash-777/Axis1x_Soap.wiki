@@ -149,3 +149,23 @@ Signature and Encryption:
   </soapenv:Body>
 </soapenv:Envelope>
 ```
+
+---
+
+> [TimeStamp](https://www.soapui.org/docs/soapui-projects/ws-security/) with `Time to Live: 30000`.
+
+![](https://www.soapui.org/soapui/media/images/stories/wss-security/4.5/EntriesToolbar_new.png)
+
+```xml
+<wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+  <wsu:Timestamp wsu:Id="TS-AF3B6A2B749280D39E160096084313540">
+	<wsu:Created>2020-09-24T15:20:43.134Z</wsu:Created>
+	<wsu:Expires>2020-09-28T02:40:43.134Z</wsu:Expires>
+  </wsu:Timestamp>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="SIG-AF3B6A2B749280D39E160096084309139">
+	<!-- ... -->
+  </ds:Signature>
+</wsse:Security>
+```
+	
+
