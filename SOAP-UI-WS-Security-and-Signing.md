@@ -4,22 +4,72 @@ The HTTPS protocol provides a protected connection between a client and the serv
 
 The client requests a certificate from the server to verify the server’s identity. The server in its turn may also request a certificate from the client. In SoapUI, you can specify a certificate for outgoing requests.
 
-> Use the Client Certificate for One Request
 
-Double-click the project node. Open the WS-Security Configuration tab and switch to the Keystores tab.
-
-![](https://www.soapui.org/soapui/media/images/stories/functionaltesting/ssl/added-keystore.png)
-
-#### [WS-Security](https://www.soapui.org/docs/security-testing/ws-security-settings/)
+#### [WS-Security](https://www.soapui.org/docs/security-testing/ws-security-settings/) Configurations
 
 Security Configurations: `Keystores and Certifications` and `Incoming and Outgoing WS-Security Configuration`
 
-> Signature	 : Signs outgoing message content. Specify which Keystore to use and the desired alias/password
+> > [Keystores](https://support.smartbear.com/readyapi/docs/requests/soap/ws/wss/properties/keystore.html)
+
+> To Use the Client Certificate for One Request. Double-click the project node. Open the WS-Security Configuration tab and switch to the Keystores tab.
+
+You can use the Keystores tab to add keystores to your WS-Security configuration. Keystores store your user credentials.
+![](https://www.soapui.org/soapui/media/images/stories/functionaltesting/ssl/added-keystore.png)
+
+> > [Outgoing WS-Security Configurations](https://support.smartbear.com/readyapi/docs/requests/soap/ws/wss/properties/outgoing.html)
+
+Outgoing WSS configurations are used to process outgoing messages, for example, to encrypt them, add signatures to them, and so on. 
+
+![](https://support.smartbear.com/readyapi/docs/_images/requests/ws/wss/properties/outgoing-tab.png)
 
 
+> Signature  : Signs outgoing message content. Specify which Keystore to use and the desired alias/password <br />
 > Encryption : Encrypts outgoing message content. Specify which Keystore to use and the desired alias/password
 
 ![](https://github.com/Yash-777/Axis1x_Soap/blob/master/SOAP%20WS.png?raw=true)
+
+
+```xml
+<!-- Request header with Outgoing WS-Security Configurations Must-Understand checkbox to False -->
+<soapenv:Header>	
+  <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+   xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+    <!-- ... -->
+  </wsse:Security>
+</soapenv:Header>
+<!-- Response -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soap:Body>
+      <AddResponse xmlns="http://tempuri.org/">
+         <AddResult>7</AddResult>
+      </AddResponse>
+   </soap:Body>
+</soap:Envelope>
+
+<!-- ===== --- ===== -->
+
+<!-- Request header with Outgoing WS-Security Configurations Must-Understand checkbox to true -->
+<soapenv:Header>	
+  <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+   xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+   soapenv:mustUnderstand="1">
+    <!-- ... -->
+  </wsse:Security>
+</soapenv:Header>
+<!-- Response -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soap:Body>
+      <soap:Fault>
+         <faultcode>soap:MustUnderstand</faultcode>
+         <faultstring>System.Web.Services.Protocols.SoapHeaderException: SOAP header Security was not understood.
+   at System.Web.Services.Protocols.SoapHeaderHandling.SetHeaderMembers(SoapHeaderCollection headers, Object target, SoapHeaderMapping[] mappings, SoapHeaderDirection direction, Boolean client)
+   at System.Web.Services.Protocols.SoapServerProtocol.CreateServerInstance()
+   at System.Web.Services.Protocols.WebServiceHandler.Invoke()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()</faultstring>
+      </soap:Fault>
+   </soap:Body>
+</soap:Envelope>
+```
 
 **NOTE**: Before Sending Request add these handlers to the Request. [`How To Authenticate SOAP Requests in SoapUI`](https://www.soapui.org/docs/soap-and-wsdl/authenticating-soap-requests/)
 
@@ -29,8 +79,8 @@ Open the XML editor for the needed request. Open the Auth panel.
 
 In the Authorization drop-down list, select Add New Authorization. In the subsequent Add Authorization dialog, select an authorization type. as `Basic`. Form their select the Outgoing/Incoming WSS.
 
-Outgoing WSS	-	Specifies the project-level outgoing WS-Security configuration to use in this request.
-Incoming WSS	-	Specifies the project-level incoming WS-Security configuration to use for incoming responses
+`Outgoing WSS` - Specifies the project-level outgoing WS-Security configuration to use in this request. <br />
+`Incoming WSS` - Specifies the project-level incoming WS-Security configuration to use for incoming responses
 
 ![](https://github.com/Yash-777/Axis1x_Soap/raw/master/SOAP%20WS%20Add%20Authorization.png)
 
@@ -152,9 +202,11 @@ Signature and Encryption:
 
 ---
 
-> [TimeStamp](https://www.soapui.org/docs/soapui-projects/ws-security/) with `Time to Live: 30000`.
+#### [WS-Security Entry Types](https://support.smartbear.com/readyapi/docs/requests/soap/ws/wss/properties/entries.html)
 
-![](https://www.soapui.org/soapui/media/images/stories/wss-security/4.5/EntriesToolbar_new.png)
+> Timestamp Entries: [TimeStamp](https://www.soapui.org/docs/soapui-projects/ws-security/) with `Time to Live: 30000`.
+
+![](https://support.smartbear.com/readyapi/docs/_images/requests/ws/wss/properties/entries-timestamp.png)
 
 ```xml
 <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
@@ -167,5 +219,9 @@ Signature and Encryption:
   </ds:Signature>
 </wsse:Security>
 ```
+
+> Username Entries
+
+![](https://support.smartbear.com/readyapi/docs/_images/requests/ws/wss/properties/entries-username.png)
 	
 
