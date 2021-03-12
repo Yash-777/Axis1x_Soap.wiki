@@ -1,5 +1,36 @@
 Welcome to the Axis1x_Soap wiki!
 
+----
+
+> javax.net.ssl.SSLException: Received fatal alert: protocol_version  `TLS Protocol Version`
+
+From Java [StackPost](https://stackoverflow.com/a/33494593/5081877)
+On Java 1.8 default TLS protocol is v1.2. On Java 1.6 and 1.7 default is obsoleted TLS1.0. I get this error on Java 1.8, because url use old TLS1.0 (like Your - You see ClientHello, TLSv1). To resolve this error You need to use override defaults for Java 1.8.
+```
+System.setProperty("https.protocols", "TLSv1");
+```
+
+SOAP UI: `C:\Softwares\SoapUI\SoapUI-5.3.0\bin\` In `SoapUI-5.3.0.vmoptions` File add the following system property **`-Dsoapui.https.protocols=TLSv1.2`**. [StackPost How to change TLS version from 1.1 to 1.2 in SOAP UI](https://stackoverflow.com/questions/50412322/how-to-change-tls-version-from-1-1-to-1-2-in-soap-ui)
+
+```vmoptions
+-XX:MinHeapFreeRatio=20
+-XX:MaxHeapFreeRatio=40
+-Xms128m
+-Xmx1000m
+-Dsoapui.properties=soapui.properties
+-Dsoapui.home=C:\Softwares\SoapUI-5.3.0/bin
+-Dsoapui.ext.libraries=C:\Softwares\SoapUI-5.3.0/bin/ext
+-Dsoapui.ext.listeners=C:\Softwares\SoapUI-5.3.0/bin/listeners
+-Dsoapui.ext.actions=C:\Softwares\SoapUI-5.3.0/bin/actions
+-Dwsi.dir=C:\Softwares\SoapUI-5.3.0/wsi-test-tools
+-Djava.library.path=C:\Softwares\SoapUI-5.3.0/bin
+-Djava.util.Arrays.useLegacyMergeSort=true
+-Dsoapui.https.protocols=TLSv1.2
+-splash:SoapUI-Spashscreen.png
+```
+
+-----
+
 ```
 https://cdn.sstatic.net/stackexchange/img/apple-touch-icon.png
 We are currently offline for maintenance
