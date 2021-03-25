@@ -1,3 +1,23 @@
+#### [My Stackpost](https://stackoverflow.com/a/49556107/5081877)
+
+----
+
+#### [Java Security Overview](https://docs.oracle.com/javase/8/docs/technotes/guides/security/overview/jsoverview.html)
+
+> Digital Signatures
+
+Once a cryptographic hash is created for a message, the hash is encrypted with the sender's private key. This encrypted hash is called a digital signature.
+
+> The SSL Process
+
+Communication using SSL begins with an exchange of information between the client and the server. This exchange of information is called the SSL handshake.
+
+The three main purposes of the SSL handshake are:
+
+ * Negotiate the cipher suite
+ * Authenticate identity (optional)
+ * Establish information security by agreeing on encryption mechanisms
+
 #### [Secure Sockets Layer (SSL) Protocol Overview](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/JSSERefGuide.html#HowSSLWorks)
 
 Secure Sockets Layer (SSL) is the most widely used protocol for implementing cryptography on the Web. SSL uses a combination of cryptographic processes to provide secure communication over a network.
@@ -35,13 +55,10 @@ If an attacker can intercept the data, the attacker may be able to modify the da
 
 **TLS 1.2**
 In this case the client and the server ask for each others certificate, it is more secure.
-1. A client request access to a trusted server
-2. The server presents its certificate to the client
-3. The client verifies the server’s certificate
-4. If successful, the client sends its certificate to the server
-5. The server verifies the client’s credentials
-6. If successful, the server grants access to the protected resource requested by the client
-7. A secure message channel is established
+
+| Steps | Image From [stackexchange](https://security.stackexchange.com/a/168397/135453) |
+| :-- | :--: |
+| <br />1. A client request access to a trusted server<br />2. The server presents its certificate to the client<br />3. The client verifies the server’s certificate<br />4. If successful, the client sends its certificate to the server<br />5. The server verifies the client’s credentials<br />6. If successful, the server grants access to the protected resource requested by the client<br />7. A secure message channel is established | ![](https://i.stack.imgur.com/9336x.png) |
 
 ----
 
@@ -75,6 +92,12 @@ SSL-Session:
 
 > [Diagnosing TLS, SSL, and HTTPS](https://blogs.oracle.com/java-platform-group/diagnosing-tls,-ssl,-and-https)
 
+The following chart depicts the protocols and algorithms supported in each JDK version:
+
+| | JDK 8<br/>(March 2014 to present) | JDK 7<br/>(July 2011 to present) | JDK 6<br/>(2006 to end of public updates 2013) |
+| :-- | :-- | :-- | :-- | 
+| [TLS Protocols](https://en.wikipedia.org/wiki/Transport_Layer_Security#History_and_development) | TLSv1.2 (default)<br/>TLSv1.1<br/>TLSv1<br/>SSLv3 | TLSv1.2 (default)<br/>TLSv1.1 (default)<br/>TLSv1<br/>SSLv3 | TLS v1.1 (JDK 6 update 111 and above)<br/>TLSv1 (default)<br/>SSLv3 |
+
 Tomcat Server.xml
 ```xml
 <Connector port="7890" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true">
@@ -102,3 +125,16 @@ To:
 jdk.tls.disabledAlgorithms=SSLv3, RC4, MD5withRSA, DH keySize < 768, \
     EC keySize < 224, TLSv1, TLSv1.1
 ```
+
+----
+
+Encryption is one of the most important tools governments, companies, and individuals have to promote safety and security in the new digital age.To keep information safe from cybercriminals, hackers, and rogue states.
+
+
+[WhatsApp Security](https://www.whatsapp.com/security/)
+
+Personal Messaging: <br/>
+WhatsApp's end-to-end encryption is used when you message another person using WhatsApp Messenger. End-to-end encryption ensures only you and the person you're communicating with can read or listen to what is sent, and nobody in between, not even WhatsApp. This is because with end-to-end encryption, your messages are secured with a lock, and only the recipient and you have the special key needed to unlock and read them. 
+<br />Messages that Stay with You: End-to-end encrypted messages are stored on your device and not WhatsApp servers after they are delivered.
+
+![](https://i.stack.imgur.com/A2UAo.jpg)
