@@ -138,3 +138,5 @@ WhatsApp's end-to-end encryption is used when you message another person using W
 <br />Messages that Stay with You: End-to-end encrypted messages are stored on your device and not WhatsApp servers after they are delivered.
 
 ![](https://i.stack.imgur.com/A2UAo.jpg)
+
+ * [Is WhatsApp really end to end encrypted?](https://www.quora.com/Is-WhatsApp-really-end-to-end-encrypted)
