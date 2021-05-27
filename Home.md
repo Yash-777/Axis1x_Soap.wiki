@@ -1,4 +1,8 @@
-Welcome to the Axis1x_Soap wiki!
+#### [SOAP Message](https://docs.oracle.com/cd/E19340-01/820-6767/aeqfh/index.html)
+
+| SOAP Message Object is a tree of objects | ... |
+| :-- | :-- |
+| ![](https://docs.oracle.com/cd/E19340-01/820-6767/images/jax_soapOrg.gif) | SOAPMessage soapMsg;<br/>SOAPPart soapPart = soapMsg.getSOAPPart();<br/>SOAPEnvelope soapEnv = soapPart.getEnvelope();<br/>SOAPHeader soapHeader = soapEnv.getHeader(); // soapMessage.getSOAPHeader();<br/>SOAPBody soapBody = soapEnv.getBody(); // soapMessage.getSOAPBody()<br /><br/>Iterator attachments = soapMsg.getAttachments();<br/>while (attachments.hasNext()) {<br/>javax.xml.soap.AttachmentPart attachmentPart = (AttachmentPart) attachments.next();<br/>	...<br/>} |
 
 ----
 
