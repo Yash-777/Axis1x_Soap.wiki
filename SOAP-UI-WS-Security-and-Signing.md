@@ -1,4 +1,4 @@
-#### [Sending HTTPS Requests](https://www.soapui.org/docs/functional-testing/sending-https-requests/)
+#### [Sending HTTPS Requests](https://www.soapui.org/docs/functional-testing/sending-https-requests/) <sup>[Soap and WSDL validations](https://www.soapui.org/docs/soap-and-wsdl/working-with-messages/)</sup>
 
 The HTTPS protocol provides a protected connection between a client and the server by using a security layer (TLS/SSL).
 
